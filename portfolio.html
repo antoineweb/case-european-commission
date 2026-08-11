@@ -305,6 +305,7 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: top center;
     transition: transform 0.3s ease;
   }
 
@@ -954,8 +955,10 @@
       <div class="case-studies-grid">
         <!-- Card 1: AV Portal -->
         <article class="case-card case-card-1">
-          <div class="case-image" onclick="openModal('av')">
-            <img src="img/screenshot_0.png" alt="AV Portal Homepage">
+          <div class="case-image">
+            <a href="https://audiovisual.ec.europa.eu" target="_blank" rel="noopener" style="display:block;width:100%;height:100%;">
+              <img src="img/screenshot_0.png" alt="AV Portal Homepage">
+            </a>
           </div>
           <div class="case-content">
             <span class="case-tag public">PUBLIC WEBSITE</span>
@@ -965,14 +968,16 @@
               serving journalists, media professionals, and institutional users. Improved 
               content discoverability and aligned with eUI Design System.
             </p>
-            <a href="https://audiovisual.ec.europa.eu" target="_blank" rel="noopener" class="case-link">View Project</a>
+            <a href="#" onclick="openModal('av'); return false;" class="case-link">View Project</a>
           </div>
         </article>
 
         <!-- Card 2: Mermaid -->
         <article class="case-card case-card-2">
-          <div class="case-image" onclick="openModal('mermaid')">
-            <img src="img/screenshot_3.png" alt="Mermaid Weekly Planner">
+          <div class="case-image">
+            <a href="https://maermaid26.online" target="_blank" rel="noopener" style="display:block;width:100%;height:100%;">
+              <img src="img/screenshot_3.png" alt="Mermaid Weekly Planner">
+            </a>
           </div>
           <div class="case-content">
             <span class="case-tag internal">INTERNAL TOOL</span>
@@ -982,7 +987,7 @@
               editorial teams, and publication channels. Streamlined scheduling and 
               cross-team collaboration workflows.
             </p>
-            <a href="#mermaid" class="case-link">View Project</a>
+            <a href="#" onclick="openModal('mermaid'); return false;" class="case-link">View Project</a>
           </div>
         </article>
       </div>
@@ -1026,14 +1031,14 @@
           </div>
         </article>
 
-        <!-- Card 5: PoC Business Analyst + Design Media Center -->
+        <!-- Card 5: PoC Business Analyst + User Media Center -->
         <article class="case-card case-card-5">
           <div class="case-image">
             <span style="font-size: 48px; font-weight: 700;">POC</span>
           </div>
           <div class="case-content">
             <span class="case-tag poc">PROOF OF CONCEPT</span>
-            <h3 class="case-title">PoC Business Analyst + Design Media Center</h3>
+            <h3 class="case-title">PoC Business Analyst + User Media Center</h3>
             <p class="case-description">
               Proof of concept bridging business analysis and design for a new media center initiative. 
               Validated user needs, defined core workflows, and prototyped key interface interactions.
