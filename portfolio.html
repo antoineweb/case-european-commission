@@ -297,6 +297,19 @@
     font-size: 48px;
     font-weight: 700;
     color: var(--text-muted);
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .case-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+  }
+
+  .case-image:hover img {
+    transform: scale(1.05);
   }
 
   .case-card-1 .case-image {
@@ -305,6 +318,18 @@
 
   .case-card-2 .case-image {
     background: linear-gradient(135deg, #f0ebf5 0%, #d8c8e8 100%);
+  }
+
+  .case-card-3 .case-image {
+    background: linear-gradient(135deg, #fff5e8 0%, #ffe0c5 100%);
+  }
+
+  .case-card-4 .case-image {
+    background: linear-gradient(135deg, #e8f8f0 0%, #c5f0d8 100%);
+  }
+
+  .case-card-5 .case-image {
+    background: linear-gradient(135deg, #f8e8f0 0%, #f0c5d8 100%);
   }
 
   .case-content {
@@ -333,6 +358,24 @@
     background: var(--secondary);
     color: var(--bg);
     border-color: var(--secondary);
+  }
+
+  .case-tag.modernization {
+    background: #FF6B35;
+    color: var(--bg);
+    border-color: #FF6B35;
+  }
+
+  .case-tag.archive {
+    background: #00B4D8;
+    color: var(--bg);
+    border-color: #00B4D8;
+  }
+
+  .case-tag.poc {
+    background: #9B5DE5;
+    color: var(--bg);
+    border-color: #9B5DE5;
   }
 
   .case-title {
@@ -371,6 +414,53 @@
 
   .case-link:hover {
     text-decoration: none;
+  }
+
+  /* MORE PROJECTS BUTTON */
+  .more-projects-container {
+    text-align: center;
+    margin-top: 48px;
+  }
+
+  .more-projects-btn {
+    background: transparent;
+    color: var(--text);
+    border: 3px solid var(--border);
+    padding: 16px 32px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .more-projects-btn:hover {
+    background: var(--text);
+    color: var(--bg);
+    text-decoration: none;
+  }
+
+  .additional-projects {
+    display: none;
+    margin-top: 40px;
+    animation: fadeIn 0.5s ease;
+  }
+
+  .additional-projects.visible {
+    display: grid;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 
   /* SERVICES */
@@ -600,6 +690,136 @@
     color: rgba(255, 255, 255, 0.6);
   }
 
+  /* MODAL */
+  .modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.9);
+    z-index: 2000;
+    display: none;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 40px 24px;
+    overflow-y: auto;
+  }
+
+  .modal-overlay.active {
+    display: flex;
+  }
+
+  .modal-content {
+    background: var(--bg);
+    max-width: 900px;
+    width: 100%;
+    border: 3px solid var(--border);
+    position: relative;
+    margin: 20px 0;
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: var(--text);
+    color: var(--bg);
+    border: none;
+    width: 40px;
+    height: 40px;
+    font-size: 24px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+    z-index: 10;
+    transition: all 0.3s ease;
+  }
+
+  .modal-close:hover {
+    background: var(--primary);
+    transform: rotate(90deg);
+  }
+
+  .modal-header {
+    padding: 40px 40px 24px;
+    border-bottom: 3px solid var(--border);
+  }
+
+  .modal-title {
+    font-size: 36px;
+    margin-bottom: 8px;
+  }
+
+  .modal-subtitle {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .modal-body {
+    padding: 40px;
+  }
+
+  .modal-description {
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--text-muted);
+    margin-bottom: 32px;
+  }
+
+  .modal-approach {
+    margin-bottom: 32px;
+  }
+
+  .modal-approach h4 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    color: var(--text);
+  }
+
+  .modal-approach ol {
+    padding-left: 24px;
+  }
+
+  .modal-approach li {
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+  }
+
+  .modal-approach li strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .modal-images {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 16px;
+    margin-top: 24px;
+  }
+
+  .modal-image-item {
+    border: 3px solid var(--border);
+    overflow: hidden;
+  }
+
+  .modal-image-item img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+  }
+
   /* RESPONSIVE */
   @media (max-width: 900px) {
     .about-grid {
@@ -611,6 +831,10 @@
     }
 
     .case-studies-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .additional-projects {
       grid-template-columns: 1fr;
     }
   }
@@ -641,6 +865,23 @@
       flex-direction: column;
       text-align: center;
     }
+
+    .modal-content {
+      margin: 10px 0;
+    }
+
+    .modal-header,
+    .modal-body {
+      padding: 24px;
+    }
+
+    .modal-title {
+      font-size: 28px;
+    }
+
+    .modal-images {
+      grid-template-columns: 1fr;
+    }
   }
 </style>
 </head>
@@ -649,7 +890,7 @@
   <!-- NAVIGATION -->
   <nav class="nav">
     <div class="container nav-inner">
-      <a href="#" class="nav-logo">ANTOINE S.</a>
+      <a href="#" class="nav-logo">ANTOINE SCHUPPISSER</a>
       <ul class="nav-links">
         <li><a href="#work">WORK</a></li>
         <li><a href="#services">SERVICES</a></li>
@@ -713,7 +954,9 @@
       <div class="case-studies-grid">
         <!-- Card 1: AV Portal -->
         <article class="case-card case-card-1">
-          <div class="case-image">AV</div>
+          <div class="case-image" onclick="openModal('av')">
+            <img src="img/screenshot_0.png" alt="AV Portal Homepage">
+          </div>
           <div class="case-content">
             <span class="case-tag public">PUBLIC WEBSITE</span>
             <h3 class="case-title">AV Portal</h3>
@@ -728,7 +971,9 @@
 
         <!-- Card 2: Mermaid -->
         <article class="case-card case-card-2">
-          <div class="case-image">M</div>
+          <div class="case-image" onclick="openModal('mermaid')">
+            <img src="img/screenshot_3.png" alt="Mermaid Weekly Planner">
+          </div>
           <div class="case-content">
             <span class="case-tag internal">INTERNAL TOOL</span>
             <h3 class="case-title">Mermaid</h3>
@@ -738,6 +983,61 @@
               cross-team collaboration workflows.
             </p>
             <a href="#mermaid" class="case-link">View Project</a>
+          </div>
+        </article>
+      </div>
+
+      <!-- MORE PROJECTS BUTTON -->
+      <div class="more-projects-container">
+        <button class="more-projects-btn" onclick="toggleMoreProjects()">More Projects</button>
+      </div>
+
+      <!-- ADDITIONAL PROJECTS -->
+      <div class="case-studies-grid additional-projects" id="additionalProjects">
+        <!-- Card 3: Revamp Octopus -->
+        <article class="case-card case-card-3">
+          <div class="case-image">
+            <span style="font-size: 48px; font-weight: 700;">OCT</span>
+          </div>
+          <div class="case-content">
+            <span class="case-tag modernization">PLATFORM MODERNIZATION</span>
+            <h3 class="case-title">Revamp Octopus</h3>
+            <p class="case-description">
+              Modernization and UX overhaul of the Octopus content management platform, 
+              streamlining editorial workflows and improving the user experience for 
+              content creators and publishers.
+            </p>
+          </div>
+        </article>
+
+        <!-- Card 4: Revamp Beluga -->
+        <article class="case-card case-card-4">
+          <div class="case-image">
+            <span style="font-size: 48px; font-weight: 700;">BEL</span>
+          </div>
+          <div class="case-content">
+            <span class="case-tag archive">MEDIA ARCHIVE</span>
+            <h3 class="case-title">Revamp Beluga</h3>
+            <p class="case-description">
+              Redesign of Beluga, the central media archive platform for the European Commission. 
+              Improved search, categorization, and content lifecycle management for 
+              institutional media assets.
+            </p>
+          </div>
+        </article>
+
+        <!-- Card 5: PoC Business Analyst + Design Media Center -->
+        <article class="case-card case-card-5">
+          <div class="case-image">
+            <span style="font-size: 48px; font-weight: 700;">POC</span>
+          </div>
+          <div class="case-content">
+            <span class="case-tag poc">PROOF OF CONCEPT</span>
+            <h3 class="case-title">PoC Business Analyst + Design Media Center</h3>
+            <p class="case-description">
+              Proof of concept bridging business analysis and design for a new media center initiative. 
+              Validated user needs, defined core workflows, and prototyped key interface interactions.
+            </p>
           </div>
         </article>
       </div>
@@ -841,11 +1141,11 @@
         <div class="contact-info">
           <div class="contact-item">
             <span class="contact-label">Email</span>
-            <div class="contact-value">antoineweb@gmail.com</div>
+            <div class="contact-value">Available on request</div>
           </div>
           <div class="contact-item">
             <span class="contact-label">Location</span>
-            <div class="contact-value">Brussels / Remote</div>
+            <div class="contact-value">Paris / Remote</div>
           </div>
           <div class="contact-item">
             <span class="contact-label">Availability</span>
@@ -876,7 +1176,7 @@
   <footer class="footer">
     <div class="container">
       <div class="footer-inner">
-        <div class="footer-logo">ANTOINE S.</div>
+        <div class="footer-logo">ANTOINE SCHUPPISSER</div>
         <ul class="footer-links">
           <li><a href="#work">Work</a></li>
           <li><a href="#services">Services</a></li>
@@ -889,6 +1189,129 @@
       </div>
     </div>
   </footer>
+
+  <!-- MODAL FOR AV PORTAL -->
+  <div class="modal-overlay" id="modal-av" onclick="closeModal(event, 'av')">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModalBtn('av')">×</button>
+      <div class="modal-header">
+        <h2 class="modal-title">AV Portal</h2>
+        <div class="modal-subtitle">Audiovisual Platform, public-facing website redesign</div>
+      </div>
+      <div class="modal-body">
+        <p class="modal-description">
+          Led the end-to-end UX/UI redesign of the European Commission's audiovisual portal, 
+          serving journalists, media professionals, and institutional users. The redesign 
+          focused on improving content discoverability, live event access, and editorial 
+          workflows while aligning the interface with the eUI Design System (v21).
+        </p>
+        <div class="modal-approach">
+          <h4>Approach</h4>
+          <ol>
+            <li><strong>Discovery & User Needs Analysis</strong> - Stakeholder interviews and usage scenario mapping across three primary audiences: press/journalists seeking event coverage, media professionals downloading assets, and institutional users managing content. Identified critical gaps in search, filtering and live event navigation.</li>
+            <li><strong>Information Architecture Restructuring</strong> - Redesigned the navigation model and content hierarchy based on task analysis findings. Introduced faceted search patterns, contextual entry points for live events, and streamlined pathways from discovery to download.</li>
+            <li><strong>Prototyping & Iterative Validation</strong> - High-fidelity prototypes in Figma, tested through structured walkthrough sessions with editorial teams and technical stakeholders. Multiple design iterations informed by scenario-based feedback and accessibility audits.</li>
+            <li><strong>Implementation Handoff</strong> - Comprehensive specifications for the development team: component documentation, interaction states, responsive behaviour, and accessibility requirements aligned with WCAG 2.1 AA standards.</li>
+          </ol>
+        </div>
+        <div class="modal-images">
+          <div class="modal-image-item">
+            <img src="img/screenshot_0.png" alt="AV Portal Homepage">
+          </div>
+          <div class="modal-image-item">
+            <img src="img/screenshot_1.png" alt="AV Portal Video Detail">
+          </div>
+          <div class="modal-image-item">
+            <img src="img/screenshot_2.png" alt="AV Portal Photo Report">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL FOR MERMAID -->
+  <div class="modal-overlay" id="modal-mermaid" onclick="closeModal(event, 'mermaid')">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModalBtn('mermaid')">×</button>
+      <div class="modal-header">
+        <h2 class="modal-title">Mermaid</h2>
+        <div class="modal-subtitle">Content Production Planner, internal tool</div>
+      </div>
+      <div class="modal-body">
+        <p class="modal-description">
+          Designed a planning and coordination tool supporting audiovisual content production 
+          across recording studios, editorial teams, and publication channels. The tool 
+          formalises previously manual scheduling and tracking processes into a structured, 
+          collaborative interface.
+        </p>
+        <div class="modal-approach">
+          <h4>Approach</h4>
+          <ol>
+            <li><strong>Process Discovery & Workflow Modelling</strong> - Workshops with studio coordinators, editors, and production managers to map existing processes. Documented task lifecycles, handoff points, dependencies, and bottlenecks across the content production chain.</li>
+            <li><strong>Operational Dashboard & Scheduling Logic</strong> - Defined the dashboard structure and scheduling model based on task analysis: resource allocation, timeline views, status tracking, and cross-team visibility. Designed for both daily operational use and weekly planning reviews.</li>
+            <li><strong>Interaction Design & Specifications</strong> - Wireframes and UI specifications covering task creation, assignment, status transitions, calendar views, and publication workflows. Handoff documentation structured for Angular development within the EU Component Library framework.</li>
+            <li><strong>Stakeholder Communication & Alignment</strong> - Continuous facilitation between business owners, operational teams, and developers. Translated complex production requirements into clear design decisions, ensuring alignment across all parties throughout the design process.</li>
+          </ol>
+        </div>
+        <div class="modal-images">
+          <div class="modal-image-item">
+            <img src="img/screenshot_3.png" alt="Mermaid Weekly Planner">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    // Modal functions
+    function openModal(project) {
+      document.getElementById('modal-' + project).classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal(event, project) {
+      if (event.target === document.getElementById('modal-' + project)) {
+        document.getElementById('modal-' + project).classList.remove('active');
+        document.body.style.overflow = '';
+      }
+    }
+
+    function closeModalBtn(project) {
+      document.getElementById('modal-' + project).classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    // Escape key to close modal
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'Escape') {
+        const modals = document.querySelectorAll('.modal-overlay');
+        modals.forEach(function(modal) {
+          if (modal.classList.contains('active')) {
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+          }
+        });
+      }
+    });
+
+    // More projects toggle
+    let moreProjectsVisible = false;
+    function toggleMoreProjects() {
+      const additionalProjects = document.getElementById('additionalProjects');
+      const btn = document.querySelector('.more-projects-btn');
+      
+      moreProjectsVisible = !moreProjectsVisible;
+      
+      if (moreProjectsVisible) {
+        additionalProjects.classList.add('visible');
+        btn.textContent = 'Show Less';
+      } else {
+        additionalProjects.classList.remove('visible');
+        btn.textContent = 'More Projects';
+      }
+    }
+  </script>
 
 </body>
 </html>
