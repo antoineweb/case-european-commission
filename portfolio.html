@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Antoine S. - UX Consultant for European Institutions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #FF0000;
+    --secondary: #0000FF;
+    --cta: #FFFF00;
+    --bg: #FFFFFF;
+    --text: #000000;
+    --text-muted: #666666;
+    --border: #000000;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    font-weight: 400;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  h1 {
+    font-size: clamp(48px, 8vw, 96px);
+  }
+
+  h2 {
+    font-size: clamp(36px, 5vw, 60px);
+  }
+
+  h3 {
+    font-size: clamp(20px, 3vw, 28px);
+  }
+
+  a {
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+
+  .container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* NAVIGATION */
+  .nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: var(--bg);
+    border-bottom: 3px solid var(--border);
+    z-index: 1000;
+    padding: 16px 0;
+  }
+
+  .nav-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 24px;
+    letter-spacing: -1px;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-decoration: none;
+    position: relative;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--primary);
+    transition: width 0.3s ease;
+  }
+
+  .nav-links a:hover::after {
+    width: 100%;
+  }
+
+  .nav-links a:hover {
+    text-decoration: none;
+  }
+
+  /* HERO */
+  .hero {
+    padding: 160px 0 80px;
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+  }
+
+  .hero-content {
+    max-width: 900px;
+  }
+
+  .hero-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+    display: block;
+  }
+
+  .hero-title {
+    margin-bottom: 32px;
+  }
+
+  .hero-title span {
+    display: block;
+  }
+
+  .hero-subtitle {
+    font-size: clamp(16px, 2vw, 20px);
+    color: var(--text-muted);
+    max-width: 600px;
+    margin-bottom: 48px;
+    font-weight: 300;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 16px 32px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 3px solid var(--border);
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .btn-primary {
+    background: var(--text);
+    color: var(--bg);
+  }
+
+  .btn-primary:hover {
+    background: var(--primary);
+    border-color: var(--primary);
+    text-decoration: none;
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--text);
+  }
+
+  .btn-outline:hover {
+    background: var(--text);
+    color: var(--bg);
+    text-decoration: none;
+  }
+
+  /* MARQUEE */
+  .marquee-section {
+    border-top: 3px solid var(--border);
+    border-bottom: 3px solid var(--border);
+    padding: 20px 0;
+    overflow: hidden;
+    background: var(--bg);
+  }
+
+  .marquee {
+    display: flex;
+    animation: marquee 20s linear infinite;
+    white-space: nowrap;
+  }
+
+  .marquee-item {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 0 32px;
+  }
+
+  .marquee-item::after {
+    content: '✦';
+    margin-left: 32px;
+    color: var(--primary);
+  }
+
+  @keyframes marquee {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* SECTIONS */
+  .section {
+    padding: 100px 0;
+    border-bottom: 3px solid var(--border);
+  }
+
+  .section-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .section-title {
+    margin-bottom: 60px;
+  }
+
+  /* CASE STUDIES */
+  .case-studies-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 40px;
+  }
+
+  .case-card {
+    border: 3px solid var(--border);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .case-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 12px 12px 0 var(--border);
+  }
+
+  .case-image {
+    height: 280px;
+    background: linear-gradient(135deg, #f5f5f5 0%, #e0e0e0 100%);
+    border-bottom: 3px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+
+  .case-card-1 .case-image {
+    background: linear-gradient(135deg, #e8f0fa 0%, #c5d8f0 100%);
+  }
+
+  .case-card-2 .case-image {
+    background: linear-gradient(135deg, #f0ebf5 0%, #d8c8e8 100%);
+  }
+
+  .case-content {
+    padding: 32px;
+  }
+
+  .case-tag {
+    display: inline-block;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    border: 2px solid var(--border);
+    margin-bottom: 16px;
+  }
+
+  .case-tag.public {
+    background: var(--primary);
+    color: var(--bg);
+    border-color: var(--primary);
+  }
+
+  .case-tag.internal {
+    background: var(--secondary);
+    color: var(--bg);
+    border-color: var(--secondary);
+  }
+
+  .case-title {
+    font-size: 28px;
+    margin-bottom: 16px;
+  }
+
+  .case-description {
+    font-size: 15px;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+    font-weight: 300;
+  }
+
+  .case-link {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .case-link::after {
+    content: '→';
+    font-size: 18px;
+    transition: transform 0.3s ease;
+  }
+
+  .case-link:hover::after {
+    transform: translateX(4px);
+  }
+
+  .case-link:hover {
+    text-decoration: none;
+  }
+
+  /* SERVICES */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+  }
+
+  .service-item {
+    padding: 32px;
+    border: 3px solid var(--border);
+    transition: all 0.3s ease;
+  }
+
+  .service-item:hover {
+    background: var(--text);
+    color: var(--bg);
+  }
+
+  .service-item:hover .service-number {
+    color: var(--cta);
+  }
+
+  .service-item:hover .service-title {
+    color: var(--bg);
+  }
+
+  .service-item:hover .service-description {
+    color: rgba(255, 255, 255, 0.8);
+  }
+
+  .service-number {
+    font-family: 'Syne', sans-serif;
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 16px;
+    line-height: 1;
+  }
+
+  .service-title {
+    font-size: 24px;
+    margin-bottom: 16px;
+  }
+
+  .service-description {
+    font-size: 15px;
+    color: var(--text-muted);
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  .about-bio {
+    font-size: clamp(16px, 2vw, 20px);
+    font-weight: 300;
+    line-height: 1.8;
+    color: var(--text-muted);
+  }
+
+  .about-bio strong {
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .stat-item {
+    padding: 24px;
+    border: 3px solid var(--border);
+    text-align: center;
+  }
+
+  .stat-number {
+    font-family: 'Syne', sans-serif;
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--primary);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .stat-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  /* CONTACT */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+  }
+
+  .contact-info {
+    padding: 40px;
+    background: #f9f9f9;
+    border: 3px solid var(--border);
+  }
+
+  .contact-item {
+    margin-bottom: 32px;
+  }
+
+  .contact-item:last-child {
+    margin-bottom: 0;
+  }
+
+  .contact-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .contact-value {
+    font-size: 20px;
+    font-weight: 500;
+  }
+
+  .contact-form {
+    padding: 40px;
+    border: 3px solid var(--border);
+  }
+
+  .form-group {
+    margin-bottom: 24px;
+  }
+
+  .form-group label {
+    display: block;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .form-group input,
+  .form-group textarea {
+    width: 100%;
+    padding: 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    border: 2px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    transition: border-color 0.3s ease;
+  }
+
+  .form-group input:focus,
+  .form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+  }
+
+  .form-group textarea {
+    min-height: 150px;
+    resize: vertical;
+  }
+
+  /* FOOTER */
+  .footer {
+    padding: 60px 0;
+    background: var(--text);
+    color: var(--bg);
+  }
+
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+
+  .footer-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 24px;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .footer-links a {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--bg);
+    text-decoration: none;
+  }
+
+  .footer-links a:hover {
+    color: var(--cta);
+  }
+
+  .footer-copyright {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .about-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .contact-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .case-studies-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .nav-links {
+      display: none;
+    }
+
+    .hero {
+      padding: 120px 0 60px;
+    }
+
+    .hero-cta {
+      flex-direction: column;
+    }
+
+    .btn {
+      width: 100%;
+      text-align: center;
+    }
+
+    .section {
+      padding: 60px 0;
+    }
+
+    .footer-inner {
+      flex-direction: column;
+      text-align: center;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a href="#" class="nav-logo">ANTOINE S.</a>
+      <ul class="nav-links">
+        <li><a href="#work">WORK</a></li>
+        <li><a href="#services">SERVICES</a></li>
+        <li><a href="#about">ABOUT</a></li>
+        <li><a href="#contact">CONTACT</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <span class="hero-label">UX CONSULTANT</span>
+        <h1 class="hero-title">
+          <span>USER EXPERIENCE</span>
+          <span>THAT MOVES</span>
+          <span>INSTITUTIONS</span>
+        </h1>
+        <p class="hero-subtitle">
+          Senior UX/UI Consultant specializing in digital transformation for European institutions. 
+          Creating user-centered solutions that bridge complex requirements with exceptional experiences.
+        </p>
+        <div class="hero-cta">
+          <a href="#work" class="btn btn-primary">View Case Studies</a>
+          <a href="#contact" class="btn btn-outline">Get In Touch</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <section class="marquee-section">
+    <div class="marquee">
+      <span class="marquee-item">AV PORTAL</span>
+      <span class="marquee-item">MERMAID</span>
+      <span class="marquee-item">USER RESEARCH</span>
+      <span class="marquee-item">EUI DESIGN SYSTEM</span>
+      <span class="marquee-item">ACCESSIBILITY</span>
+      <span class="marquee-item">WCAG 2.1 AA</span>
+      <span class="marquee-item">INFORMATION ARCHITECTURE</span>
+      <span class="marquee-item">PROTOTYPING</span>
+      <!-- Duplicate for seamless loop -->
+      <span class="marquee-item">AV PORTAL</span>
+      <span class="marquee-item">MERMAID</span>
+      <span class="marquee-item">USER RESEARCH</span>
+      <span class="marquee-item">EUI DESIGN SYSTEM</span>
+      <span class="marquee-item">ACCESSIBILITY</span>
+      <span class="marquee-item">WCAG 2.1 AA</span>
+      <span class="marquee-item">INFORMATION ARCHITECTURE</span>
+      <span class="marquee-item">PROTOTYPING</span>
+    </div>
+  </section>
+
+  <!-- CASE STUDIES -->
+  <section class="section" id="work">
+    <div class="container">
+      <span class="section-label">SELECTED WORK</span>
+      <h2 class="section-title">CASE STUDIES</h2>
+      
+      <div class="case-studies-grid">
+        <!-- Card 1: AV Portal -->
+        <article class="case-card case-card-1">
+          <div class="case-image">AV</div>
+          <div class="case-content">
+            <span class="case-tag public">PUBLIC WEBSITE</span>
+            <h3 class="case-title">AV Portal</h3>
+            <p class="case-description">
+              End-to-end UX/UI redesign of the European Commission's audiovisual portal, 
+              serving journalists, media professionals, and institutional users. Improved 
+              content discoverability and aligned with eUI Design System.
+            </p>
+            <a href="https://audiovisual.ec.europa.eu" target="_blank" rel="noopener" class="case-link">View Project</a>
+          </div>
+        </article>
+
+        <!-- Card 2: Mermaid -->
+        <article class="case-card case-card-2">
+          <div class="case-image">M</div>
+          <div class="case-content">
+            <span class="case-tag internal">INTERNAL TOOL</span>
+            <h3 class="case-title">Mermaid</h3>
+            <p class="case-description">
+              Content production planner for audiovisual content across recording studios, 
+              editorial teams, and publication channels. Streamlined scheduling and 
+              cross-team collaboration workflows.
+            </p>
+            <a href="#mermaid" class="case-link">View Project</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section" id="services">
+    <div class="container">
+      <span class="section-label">WHAT I DO</span>
+      <h2 class="section-title">EXPERTISE</h2>
+      
+      <div class="services-grid">
+        <div class="service-item">
+          <div class="service-number">01</div>
+          <h3 class="service-title">User Research & Discovery</h3>
+          <p class="service-description">
+            Stakeholder interviews, usage scenario mapping, persona development, and heuristic 
+            analysis to ground design decisions in evidence and user needs.
+          </p>
+        </div>
+
+        <div class="service-item">
+          <div class="service-number">02</div>
+          <h3 class="service-title">Information Architecture</h3>
+          <p class="service-description">
+            Restructuring navigation models, content hierarchies, and task flows to improve 
+            findability and reduce cognitive load across complex institutional systems.
+          </p>
+        </div>
+
+        <div class="service-item">
+          <div class="service-number">03</div>
+          <h3 class="service-title">Prototyping & Validation</h3>
+          <p class="service-description">
+            High-fidelity prototypes and iterative testing through structured walkthrough 
+            sessions with stakeholders and end users to validate design directions.
+          </p>
+        </div>
+
+        <div class="service-item">
+          <div class="service-number">04</div>
+          <h3 class="service-title">Design System & Accessibility</h3>
+          <p class="service-description">
+            Implementation aligned with WCAG 2.1 AA standards and the European Union 
+            Component Library (eUI), ensuring consistency and inclusive access.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="container">
+      <span class="section-label">ABOUT</span>
+      <h2 class="section-title">ANTOINE SCHUPPISSER</h2>
+      
+      <div class="about-grid">
+        <div class="about-content">
+          <p class="about-bio">
+            <strong>Senior UX/UI Consultant</strong> at the European Commission, DG COMM (2025-2026). 
+            Specialized in translating complex institutional requirements into user-centered digital 
+            experiences. Proven track record delivering high-impact projects for European institutions, 
+            combining strategic thinking with hands-on design execution.
+          </p>
+          <br>
+          <p class="about-bio">
+            My approach integrates rigorous user research with iterative design processes, ensuring 
+            that every decision is grounded in evidence and aligned with organizational goals. 
+            Experienced in working within the European Commission's design ecosystem, including 
+            the eUI Design System and accessibility compliance frameworks.
+          </p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-item">
+            <div class="stat-number">2</div>
+            <div class="stat-label">Major Projects</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">6+</div>
+            <div class="stat-label">User Groups Researched</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">WCAG 2.1 AA</div>
+            <div class="stat-label">Accessibility Compliance</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section" id="contact">
+    <div class="container">
+      <span class="section-label">GET IN TOUCH</span>
+      <h2 class="section-title">LET'S WORK TOGETHER</h2>
+      
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div class="contact-item">
+            <span class="contact-label">Email</span>
+            <div class="contact-value">antoineweb@gmail.com</div>
+          </div>
+          <div class="contact-item">
+            <span class="contact-label">Location</span>
+            <div class="contact-value">Brussels / Remote</div>
+          </div>
+          <div class="contact-item">
+            <span class="contact-label">Availability</span>
+            <div class="contact-value">Open for new projects</div>
+          </div>
+        </div>
+
+        <form class="contact-form">
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Your name" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="your@email.com" required>
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Tell me about your project..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-logo">ANTOINE S.</div>
+        <ul class="footer-links">
+          <li><a href="#work">Work</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="footer-copyright">
+          © 2026 Antoine Schuppisser. All rights reserved.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
