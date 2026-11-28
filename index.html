@@ -196,7 +196,7 @@
   <section class="section">
     <div class="section-number">01</div>
     <h2 class="section-title">User Research Approach</h2>
-    <p class="section-subtitle">Methods applied across both projects to ground design decisions in evidence</p>
+    <p class="section-subtitle">Methods applied across the projects to ground design decisions in evidence</p>
     <div class="research-grid">
       <div class="method-card">
         <div class="method-card-icon strategy">&#9673;</div>
@@ -360,6 +360,101 @@
     </div>
   </section>
 
+  <section class="section" id="beluga">
+    <div class="section-number">03</div>
+    <h2 class="section-title">Beluga 3</h2>
+    <p class="section-subtitle">Media archive platform, internal tool redesign</p>
+    <div class="project-block">
+      <span class="project-type">Media Asset Management</span>
+      <p>Product design for the third generation of Beluga, the European Commission's central media archive, where photo and video reportages are catalogued, enriched and released for distribution. The work started from the archivists' daily workflows, not from the screens: what they edit, in which order, and where a mistake costs the most.</p>
+
+      <div class="screenshots">
+        <span class="screenshots-label">Interface Screenshots: batch operation panel</span>
+        <div class="screenshots-hero">
+          <div class="screenshot-frame">
+            <img src="img/beluga3-batch-01-status.png" alt="Beluga 3 batch operation panel: publication status, distribution status, AI status and genre" loading="lazy">
+            <div class="screenshot-caption">Batch operation: one panel edits every selected photo. Empty fields stay unchanged.</div>
+          </div>
+        </div>
+        <div class="screenshots-pair">
+          <div class="screenshot-frame">
+            <img src="img/beluga3-batch-02-rights.png" alt="Beluga 3 batch operation panel: rights and attribution" loading="lazy">
+            <div class="screenshot-caption">Rights and attribution: copyright holder, cooperator, source and credit</div>
+          </div>
+          <div class="screenshot-frame">
+            <img src="img/beluga3-batch-03-distribution.png" alt="Beluga 3 batch operation panel: geographical areas, scopes and distribution channels" loading="lazy">
+            <div class="screenshot-caption">Distribution: areas, scopes and channels, with hints on what the selection already contains</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="approach-block">
+        <div class="approach-number">1</div>
+        <div class="approach-content">
+          <h4>Workflow Analysis Before Screens</h4>
+          <p>Business analysis and design carried by the same person. Editing workflows were mapped end to end, from a reportage entering the archive to its release, to find the repetitive steps worth redesigning first.</p>
+        </div>
+      </div>
+      <div class="approach-block">
+        <div class="approach-number">2</div>
+        <div class="approach-content">
+          <h4>Batch Operations Without Surprises</h4>
+          <p>Editing many photos at once is fast and risky. The panel makes the outcome predictable: empty fields change nothing, each field either adds to or replaces existing values, and a hint shows which selected items already carry a value.</p>
+        </div>
+      </div>
+      <div class="approach-block">
+        <div class="approach-number">3</div>
+        <div class="approach-content">
+          <h4>AI Metadata Kept Visible</h4>
+          <p>AI-generated metadata carries its own status, so a team can always tell what was generated from what a person approved. The interface treats AI as a contributor to review, not as a silent author.</p>
+        </div>
+      </div>
+      <div class="approach-block">
+        <div class="approach-number">4</div>
+        <div class="approach-content">
+          <h4>Guidance Built Into Delivery</h4>
+          <p>Each new panel ships with a short step-by-step video guide, and a structure for in-app tutorials was proposed for the whole application, so adoption does not depend on classroom training.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider" id="divider-process"></div>
+
+  <section class="section" id="process">
+    <div class="section-number">04</div>
+    <h2 class="section-title">How the Work Changed</h2>
+    <p class="section-subtitle">Process improvements introduced across the projects</p>
+    <div class="research-grid">
+      <div class="method-card">
+        <div class="method-card-icon strategy">&#9673;</div>
+        <h4>Analysis and Design in One Role</h4>
+        <p>Workflow modelling, requirements and interface design handled together. Fewer handoffs between analyst and designer, and decisions that stay traceable from the business rule to the screen.</p>
+        <div class="tags"><span class="tag strategy">Analysis</span><span class="tag design">Design</span></div>
+      </div>
+      <div class="method-card">
+        <div class="method-card-icon design">&#9671;</div>
+        <h4>From Static Mockups to Clickable Prototypes</h4>
+        <p>Moving away from static mockups towards AI-generated clickable prototypes built on the design system in code. Stakeholders react to something they can use, not to a picture of it.</p>
+        <div class="tags"><span class="tag design">Prototyping</span><span class="tag delivery">AI-assisted</span></div>
+      </div>
+      <div class="method-card">
+        <div class="method-card-icon delivery">&#9670;</div>
+        <h4>Onboarding as Guided Video</h4>
+        <p>Step-by-step video guides, one task per guide, recorded on fictitious demo data. New users learn a workflow in two minutes, and the same guide serves as documentation.</p>
+        <div class="tags"><span class="tag delivery">Adoption</span><span class="tag research">Documentation</span></div>
+      </div>
+      <div class="method-card">
+        <div class="method-card-icon research">&#9678;</div>
+        <h4>One Design System, Several Products</h4>
+        <p>Public portal, production planner and media archive designed against the same eUI foundations. Patterns solved once are reused, which keeps three products coherent for the teams who use all of them.</p>
+        <div class="tags"><span class="tag design">Design System</span><span class="tag strategy">Consistency</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider" id="divider-research"></div>
+
   <footer class="footer">
     <p>Antoine Schuppisser - Senior UX/UI Consultant - European Commission, DG COMM</p>
   </footer>
@@ -412,6 +507,12 @@
     insertAfter(firstDivider, mermaidSection);
     insertAfter(mermaidSection, secondDivider);
     insertAfter(secondDivider, researchSection);
+
+    var dividerResearch = document.getElementById('divider-research');
+    if (dividerResearch) {
+      researchSection.querySelector('.section-number').textContent = '05';
+      insertAfter(dividerResearch, researchSection);
+    }
   }
 
   var overlay = document.getElementById('lb-overlay');
