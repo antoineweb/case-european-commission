@@ -184,6 +184,8 @@
   .article-h { font-size: 16px; font-weight: 600; color: #ffffff; margin: 30px 0 8px; }
   .article p { font-size: 14.5px; line-height: 1.7; color: #cfe3d6; }
   .article pre.mermaid { background: #f3faf5; border-radius: 8px; padding: 20px 12px; margin-top: 16px; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #1f5c3a; white-space: pre-wrap; overflow-x: auto; }
+  .article pre.mermaid p, .article pre.mermaid span, .article pre.mermaid div { color: #0f2a1d !important; font-size: 14px !important; line-height: 1.4 !important; }
+  .article pre.mermaid svg { max-width: 100%; height: auto; }
   @media (max-width: 680px) { .article { padding: 30px 22px; } .article-title { font-size: 24px; } }
   .video-embed { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); background: #000; margin: 8px 0 10px; }
   .video-embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
@@ -542,7 +544,7 @@
       <h3 class="article-h">1. From the task to the screen</h3>
       <p>A user does not live their tools one by one. They live a task, and a single task often crosses four or five systems. The waste sits at the joins between systems, so that is where the analysis starts. Screens come last.</p>
       <pre class="mermaid">
-flowchart LR
+flowchart TD
   A[One real task] --> B[Follow it across every system]
   B --> C[Find the breaks at the joins]
   C --> D[Redesign the task]
@@ -552,7 +554,7 @@ flowchart LR
       <h3 class="article-h">2. A delivery cycle with a design checkpoint</h3>
       <p>Users cannot judge a product from a written specification. They react to something they can see and try. So requirements are collected with them, and nothing goes to development before a design review and a validation on something concrete.</p>
       <pre class="mermaid">
-flowchart LR
+flowchart TD
   R[Requirements with users] --> D[Design]
   D --> C{Design review}
   C -- not yet --> D
@@ -564,7 +566,7 @@ flowchart LR
       <h3 class="article-h">3. Where AI helps, and where a person decides</h3>
       <p>AI speeds up the drafting: requirements from notes and documents, a clickable prototype, an onboarding guide. A person approves each step before it moves on. AI proposes, people decide.</p>
       <pre class="mermaid">
-flowchart LR
+flowchart TD
   N[Notes and documents] --> A1[AI drafts requirements]
   A1 --> H1{Designer reviews}
   H1 --> A2[AI-assisted prototype]
