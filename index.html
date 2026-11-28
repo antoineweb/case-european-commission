@@ -177,6 +177,14 @@
   .screenshot-link {
     display: block;
   }
+  .article { background: #0f2a1d; color: #e8f3ec; border-radius: 10px; padding: 44px 40px; }
+  .article-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #7fd1a0; display: block; margin-bottom: 14px; }
+  .article-title { font-family: 'DM Serif Display', serif; font-size: 30px; font-weight: 400; line-height: 1.2; margin-bottom: 12px; color: #ffffff; }
+  .article-lead { font-size: 15px; color: #b9d6c4; margin-bottom: 28px; }
+  .article-h { font-size: 16px; font-weight: 600; color: #ffffff; margin: 30px 0 8px; }
+  .article p { font-size: 14.5px; line-height: 1.7; color: #cfe3d6; }
+  .article pre.mermaid { background: #f3faf5; border-radius: 8px; padding: 20px 12px; margin-top: 16px; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #1f5c3a; white-space: pre-wrap; overflow-x: auto; }
+  @media (max-width: 680px) { .article { padding: 30px 22px; } .article-title { font-size: 24px; } }
 </style>
 </head>
 <body>
@@ -419,10 +427,71 @@
     </div>
   </section>
 
+  <div class="divider" id="divider-guides"></div>
+
+  <section class="section" id="guides">
+    <div class="section-number">04</div>
+    <h2 class="section-title">AI-Built Onboarding Guides</h2>
+    <p class="section-subtitle">Step-by-step video tutorials for new users, produced with an AI-assisted pipeline</p>
+    <div class="project-block">
+      <span class="project-type">Adoption &amp; Training</span>
+      <p>A new internal tool usually ships with a manual nobody opens. For the production planner, onboarding ships as short guided videos instead: one task per guide, each step shown on the interface with a single instruction beside it, recorded on fictitious demo data. The first guide was used to walk a first group of users through the new request flow, step by step.</p>
+
+      <div class="screenshots">
+        <span class="screenshots-label">Frames from the guide: creating a coverage request in eight steps</span>
+        <div class="screenshots-hero">
+          <div class="screenshot-frame">
+            <img src="img/guide-01-new-request.png" alt="Onboarding guide, step 2 of 8: open a new request" loading="lazy">
+            <div class="screenshot-caption">Step 2 of 8: the interface on the left, one instruction on the right</div>
+          </div>
+        </div>
+        <div class="screenshots-pair">
+          <div class="screenshot-frame">
+            <img src="img/guide-02-when-for-whom.png" alt="Onboarding guide, step 5 of 8: when, and for whom" loading="lazy">
+            <div class="screenshot-caption">Step 5 of 8: the active instruction is highlighted as the cursor moves</div>
+          </div>
+          <div class="screenshot-frame">
+            <img src="img/guide-03-follow-up.png" alt="Onboarding guide, step 8 of 8: save and follow up" loading="lazy">
+            <div class="screenshot-caption">Step 8 of 8: what happens after saving, so nobody wonders</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="approach-block">
+        <div class="approach-number">1</div>
+        <div class="approach-content">
+          <h4>One Task per Guide</h4>
+          <p>A guide answers one question a user actually has, such as how to create a request. Two minutes, eight steps, no tour of every menu.</p>
+        </div>
+      </div>
+      <div class="approach-block">
+        <div class="approach-number">2</div>
+        <div class="approach-content">
+          <h4>Demo Data Only</h4>
+          <p>Every name and request shown is fictitious, and each guide says so. Training material can circulate without exposing real work.</p>
+        </div>
+      </div>
+      <div class="approach-block">
+        <div class="approach-number">3</div>
+        <div class="approach-content">
+          <h4>Rebuilt When the Interface Changes</h4>
+          <p>The guide is assembled from a script and a simplified replica of the interface, with AI assistance. When a screen changes, the guide is rebuilt instead of re-filmed.</p>
+        </div>
+      </div>
+      <div class="approach-block">
+        <div class="approach-number">4</div>
+        <div class="approach-content">
+          <h4>Training and Documentation From One Source</h4>
+          <p>The same guide serves the live walkthrough, the self-service onboarding and the reference documentation. Next step proposed: guides available from inside the application.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <div class="divider" id="divider-process"></div>
 
   <section class="section" id="process">
-    <div class="section-number">04</div>
+    <div class="section-number">05</div>
     <h2 class="section-title">How the Work Changed</h2>
     <p class="section-subtitle">Process improvements introduced across the projects</p>
     <div class="research-grid">
@@ -450,6 +519,50 @@
         <p>Public portal, production planner and media archive designed against the same eUI foundations. Patterns solved once are reused, which keeps three products coherent for the teams who use all of them.</p>
         <div class="tags"><span class="tag design">Design System</span><span class="tag strategy">Consistency</span></div>
       </div>
+    </div>
+  </section>
+
+  <div class="divider" id="divider-method"></div>
+
+  <section class="section" id="method">
+    <div class="article">
+      <span class="article-label">Method note</span>
+      <h2 class="article-title">Start from the task, not from the application</h2>
+      <p class="article-lead">Three diagrams that sum up how the work is done. They describe a method, not any internal system.</p>
+
+      <h3 class="article-h">1. From the task to the screen</h3>
+      <p>A user does not live their tools one by one. They live a task, and a single task often crosses four or five systems. The waste sits at the joins between systems, so that is where the analysis starts. Screens come last.</p>
+      <pre class="mermaid">
+flowchart LR
+  A[One real task] --> B[Follow it across every system]
+  B --> C[Find the breaks at the joins]
+  C --> D[Redesign the task]
+  D --> E[Derive the screens]
+      </pre>
+
+      <h3 class="article-h">2. A delivery cycle with a design checkpoint</h3>
+      <p>Users cannot judge a product from a written specification. They react to something they can see and try. So requirements are collected with them, and nothing goes to development before a design review and a validation on something concrete.</p>
+      <pre class="mermaid">
+flowchart LR
+  R[Requirements with users] --> D[Design]
+  D --> C{Design review}
+  C -- not yet --> D
+  C -- approved --> V{User validation}
+  V -- rejected --> D
+  V -- accepted --> B[Development]
+      </pre>
+
+      <h3 class="article-h">3. Where AI helps, and where a person decides</h3>
+      <p>AI speeds up the drafting: requirements from notes and documents, a clickable prototype, an onboarding guide. A person approves each step before it moves on. AI proposes, people decide.</p>
+      <pre class="mermaid">
+flowchart LR
+  N[Notes and documents] --> A1[AI drafts requirements]
+  A1 --> H1{Designer reviews}
+  H1 --> A2[AI-assisted prototype]
+  A2 --> H2{Users validate}
+  H2 --> A3[AI-assisted video guide]
+  A3 --> H3{Team approves}
+      </pre>
     </div>
   </section>
 
@@ -510,7 +623,7 @@
 
     var dividerResearch = document.getElementById('divider-research');
     if (dividerResearch) {
-      researchSection.querySelector('.section-number').textContent = '05';
+      researchSection.querySelector('.section-number').textContent = '06';
       insertAfter(dividerResearch, researchSection);
     }
   }
@@ -567,6 +680,24 @@
     if (e.key === 'Escape') close();
   });
 })();
+</script>
+
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+mermaid.initialize({
+  startOnLoad: true,
+  theme: 'base',
+  themeVariables: {
+    primaryColor: '#d9efe1',
+    primaryBorderColor: '#1f7a4d',
+    primaryTextColor: '#0f2a1d',
+    lineColor: '#1f7a4d',
+    secondaryColor: '#bfe3cc',
+    tertiaryColor: '#f3faf5',
+    fontFamily: 'DM Sans, sans-serif',
+    fontSize: '14px'
+  }
+});
 </script>
 
 </body>
